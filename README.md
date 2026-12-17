@@ -20,7 +20,7 @@
 
 ### 图形界面
 
-双击 `ImageBox.exe`：
+双击 `output\ImageBox.exe`：
 
 1. **表面文件**（盒子）：点"选择盒子"或直接拖入；默认自动带入 exe 同目录下的 `cat.jpg`，输出路径默认生成为 `cat_box.jpg`。
 2. **隐藏内容**（礼物）：点"选择礼物"，或把文件拖进窗口。拖入单个文件时按内容自动判断是盒子还是礼物；拖入两个文件时，第一个当表面文件、第二个当隐藏内容。
@@ -56,23 +56,28 @@ ImageBox.exe extract <Box> <提取目录>
 
 ```
 ImageBox/
-├─ ImageBox.exe       编译好的可执行文件
-├─ cat.jpg            默认表面文件（示例图片）
-└─ src/
-   ├─ ImageBox.cs     全部源码
-   └─ icon.ico        程序图标
+├─ ImageBox.cs       全部源码
+├─ icon.ico          程序图标
+├─ README.md
+├─ .gitignore
+└─ output/           编译产物（已忽略，不入库）
+   ├─ ImageBox.exe   编译好的可执行文件
+   └─ cat.jpg        默认表面文件（示例图片）
 ```
 
 ## 编译
 
-需要 Windows 自带的 .NET Framework 4.x 编译器 `csc.exe`（C# 5 语法）：
+需要 Windows 自带的 .NET Framework 4.x 编译器 `csc.exe`（C# 5 语法），在项目根目录执行：
 
 ```bat
-csc /target:winexe /codepage:65001 /out:ImageBox.exe /win32icon:icon.ico ^
-    src\ImageBox.cs ^
+if not exist output mkdir output
+csc /target:winexe /codepage:65001 /out:output\ImageBox.exe /win32icon:icon.ico ^
+    ImageBox.cs ^
     /r:System.dll /r:System.Core.dll /r:System.Drawing.dll /r:System.Windows.Forms.dll ^
     /r:C:\Windows\Microsoft.NET\assembly\GAC_MSIL\System.IO.Compression.FileSystem\v4.0_4.0.0.0__b77a5c561934e089\System.IO.Compression.FileSystem.dll ^
     /r:C:\Windows\Microsoft.NET\assembly\GAC_MSIL\System.IO.Compression\v4.0_4.0.0.0__b77a5c561934e089\System.IO.Compression.dll
 ```
+
+编译产物 `ImageBox.exe` 与默认表面文件 `cat.jpg` 都放在 `output\` 目录下（exe 启动时会自动找同目录的 `cat.jpg`）。`output/` 已在 `.gitignore` 中忽略。
 
 `/codepage:65001` 用于让不带 BOM 的 UTF-8 源码正确解码中文；`/win32icon` 用于内嵌程序图标，窗口标题栏图标在程序启动时取自 exe 自身。
